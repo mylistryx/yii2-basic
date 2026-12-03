@@ -6,6 +6,8 @@ use \yii\console\controllers\MigrateController as BaseMigrateController;
 
 class MigrateController extends BaseMigrateController
 {
+    public $migrationTable = 'migration';
+    public $migrationPath = ['@app/migrations/db'];
     public $templateFile = '@app/components/migrations/views/migration.php';
     public $generatorTemplateFiles = [
         'create_table'    => '@app/components/migrations/views/createTableMigration.php',

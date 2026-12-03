@@ -1,5 +1,7 @@
 <?php
 
+namespace app\migrations\db;
+
 use app\components\migrations\Migration;
 use app\enums\Tables;
 

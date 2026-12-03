@@ -1,8 +1,8 @@
 <?php
 
-use app\components\user\WebUser;
 use yii\caching\FileCache;
 use yii\log\FileTarget;
+use yii\rbac\DbManager;
 
 return [
     'language'   => 'ru',
@@ -15,9 +15,6 @@ return [
         'cache' => [
             'class' => FileCache::class,
         ],
-        'user'  => [
-            'class' => WebUser::class,
-        ],
         'log'   => [
             'traceLevel' => YII_DEBUG ? 3 : 0,
             'targets'    => [
@@ -26,6 +23,9 @@ return [
                     'levels' => ['error', 'warning'],
                 ],
             ],
+        ],
+        'authManager'  => [
+            'class' => DbManager::class,
         ],
     ],
     'vendorPath' => dirname(__DIR__) . '/vendor',

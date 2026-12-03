@@ -12,6 +12,8 @@ use yii\db\ActiveQueryInterface;
 use yii\db\ActiveRecord as BaseActiveRecord;
 use function array_key_exists;
 use function is_array;
+use const SORT_ASC;
+use const SORT_DESC;
 
 /**
  * @inheritDoc
@@ -42,7 +44,7 @@ abstract class ActiveRecord extends BaseActiveRecord
 
         if ($this->createdAtAttribute || $this->updatedAtAttribute) {
             $behaviors['DateTime'] = [
-                'class' => DateTimeBehavior::class,
+                'class'              => DateTimeBehavior::class,
                 'createdAtAttribute' => $this->createdAtAttribute,
                 'updatedAtAttribute' => $this->updatedAtAttribute,
             ];
@@ -50,7 +52,7 @@ abstract class ActiveRecord extends BaseActiveRecord
 
         if ($this->createdByAttribute || $this->updatedByAttribute) {
             $behaviors['Blameable'] = [
-                'class' => BlameableBehavior::class,
+                'class'              => BlameableBehavior::class,
                 'createdByAttribute' => $this->createdByAttribute,
                 'updatedByAttribute' => $this->updatedByAttribute,
             ];

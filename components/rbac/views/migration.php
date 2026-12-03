@@ -1,6 +1,6 @@
 <?= '<?php' . PHP_EOL ?>
 
-use app\components\migrations\MigrationRbac;
+use app\components\rbac\Migration;
 
 class <?= $className ?> extends Migration
 {
