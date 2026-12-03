@@ -1,6 +1,6 @@
 <?php
 
-use yii\console\controllers\MigrateController;
+use app\components\migrations\MigrateController;
 use yii\faker\FixtureController;
 
 return [
@@ -13,7 +13,6 @@ return [
         ],
         'migrate' => [
             'class'        => MigrateController::class,
-            'templateFile' => '@app/components/migrations/views/migration.php',
         ],
     ],
 ];

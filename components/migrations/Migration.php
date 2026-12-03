@@ -5,6 +5,8 @@ namespace app\components\migrations;
 use app\enums\Tables;
 use yii\db\ColumnSchemaBuilder;
 
+use function is_array;
+use function mb_ucfirst;
 use function sprintf;
 use function ucfirst;
 
@@ -20,7 +22,7 @@ class Migration extends \yii\db\Migration
         return $this->string(36)->notNull()->append('PRIMARY KEY');
     }
 
-    public function addFK(Tables $fromTable, Tables $toTable, ?string $onDelete, ?string $onUpdate): void
+    public function addFK(Tables $fromTable, Tables $toTable, ?string $onDelete = null, ?string $onUpdate = null): void
     {
         $this->addForeignKey(
             $this->generateFkName($fromTable, $toTable),
@@ -51,13 +53,33 @@ class Migration extends \yii\db\Migration
         );
     }
 
-    public function createIdx(Tables $table, string $column): void
+    public function createIdx(Tables $table, string|array $column, bool $unique = false): void
     {
-        parent::createIndex($this->generateIndexName($table, $column), $table->value, $column);
+        $idxName = $this->generateIndexName($table, $column, $unique);
+        parent::createIndex($idxName, $table->value, $column, $unique);
     }
 
-    protected function generateIndexName(Tables $table, string $column): string
+    public function dropIdx(Tables $table, string|array $column, bool $unique = false): void
     {
-        return sprintf('idx%s_%s', $table->name, ucfirst($column));
+        $idxName = $this->generateIndexName($table, $column, $unique);
+        parent::dropIndex($idxName, $table->value);
+    }
+
+    protected function generateIndexName(Tables $table, string|array $column, bool $unique): string
+    {
+        $pattern = $unique ? 'U_idx__%s_%s' : 'idx__%s_%s';
+        if (is_array($column)) {
+            array_walk($column, fn(&$value) => $value = mb_ucfirst($value));
+            $column = implode('__', $column);
+        } else {
+            $column = mb_ucfirst($column);
+        }
+
+        return sprintf($pattern, $table->name, $column);
+    }
+
+    public function dropTableIfExists($table): void
+    {
+        parent::dropTable($table . ' IF EXISTS');
     }
 }
