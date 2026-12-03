@@ -7,26 +7,31 @@ namespace app\tests\Unit;
 use app\controllers\AuthController;
 use app\fixtures\IdentityFixture;
 use app\models\Identity;
+use app\tests\Support\UnitTester;
 use Codeception\Test\Unit;
 use Yii;
 use yii\base\InvalidConfigException;
-use yii\base\Security;
 use yii\di\NotInstantiableException;
 use yii\web\IdentityInterface;
 use yii\web\View;
+
 use function codecept_data_dir;
 use function getSecurity;
 
 final class LogoutTest extends Unit
 {
-    public function _fixtures(): array
+    protected UnitTester $tester;
+
+    public function _before(): void
     {
-        return [
-            'user' => [
-                'class'    => IdentityFixture::class,
-                'dataFile' => codecept_data_dir() . 'identity.php',
+        $this->tester->haveFixtures(
+            [
+                'identity' => [
+                    'class'    => IdentityFixture::class,
+                    'dataFile' => codecept_data_dir() . 'identity.php',
+                ],
             ],
-        ];
+        );
     }
 
     /**

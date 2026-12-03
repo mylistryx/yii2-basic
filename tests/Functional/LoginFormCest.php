@@ -7,6 +7,7 @@ namespace app\tests\Functional;
 use app\fixtures\IdentityFixture;
 use app\models\Identity;
 use app\tests\Support\FunctionalTester;
+
 use function codecept_data_dir;
 
 final class LoginFormCest
@@ -14,12 +15,13 @@ final class LoginFormCest
     public function _fixtures(): array
     {
         return [
-            'user' => [
+            'identity' => [
                 'class'    => IdentityFixture::class,
                 'dataFile' => codecept_data_dir() . 'identity.php',
             ],
         ];
     }
+
     public function _before(FunctionalTester $I): void
     {
         $I->amOnRoute('/auth/login');

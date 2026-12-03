@@ -7,6 +7,7 @@ namespace app\tests\Acceptance;
 use app\fixtures\IdentityFixture;
 use app\tests\Support\AcceptanceTester;
 use yii\helpers\Url;
+
 use function codecept_data_dir;
 
 final class LoginCest

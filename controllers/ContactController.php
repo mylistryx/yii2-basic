@@ -24,11 +24,11 @@ final class ContactController extends Controller
         $model = new ContactForm();
 
         $contact = $model->load($this->request->post()) && $model->contact(
-                $this->mailer,
-                Yii::$app->params['adminEmail'],
-                Yii::$app->params['senderEmail'],
-                Yii::$app->params['senderName'],
-            );
+            $this->mailer,
+            Yii::$app->params['adminEmail'],
+            Yii::$app->params['senderEmail'],
+            Yii::$app->params['senderName'],
+        );
 
         if ($contact) {
             Yii::$app->session->setFlash(

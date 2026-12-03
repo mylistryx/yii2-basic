@@ -6,29 +6,34 @@ namespace app\tests\Unit\Models;
 
 use app\fixtures\IdentityFixture;
 use app\forms\LoginForm;
+use app\tests\Support\UnitTester;
 use Codeception\Test\Unit;
 use Yii;
 use yii\base\InvalidConfigException;
-use yii\base\Security;
 use yii\di\NotInstantiableException;
+
 use function codecept_data_dir;
 use function getSecurity;
 
 final class LoginFormTest extends Unit
 {
-    public function _fixtures(): array
+    protected UnitTester $tester;
+
+    public function _before(): void
     {
-        return [
-            'user' => [
-                'class'    => IdentityFixture::class,
-                'dataFile' => codecept_data_dir() . 'identity.php',
+        $this->tester->haveFixtures(
+            [
+                'identity' => [
+                    'class'    => IdentityFixture::class,
+                    'dataFile' => codecept_data_dir() . 'identity.php',
+                ],
             ],
-        ];
+        );
     }
 
     private $_model;
 
-    protected function _after()
+    protected function _after(): void
     {
         Yii::$app->user->logout();
     }
@@ -37,7 +42,7 @@ final class LoginFormTest extends Unit
      * @throws NotInstantiableException
      * @throws InvalidConfigException
      */
-    public function testLoginNoUser()
+    public function testLoginNoUser(): void
     {
         $this->_model = new LoginForm(
             getSecurity(),
@@ -55,7 +60,7 @@ final class LoginFormTest extends Unit
      * @throws NotInstantiableException
      * @throws InvalidConfigException
      */
-    public function testLoginWrongPassword()
+    public function testLoginWrongPassword(): void
     {
         $this->_model = new LoginForm(
             getSecurity(),
@@ -74,7 +79,7 @@ final class LoginFormTest extends Unit
      * @throws NotInstantiableException
      * @throws InvalidConfigException
      */
-    public function testLoginCorrect()
+    public function testLoginCorrect(): void
     {
         $this->_model = new LoginForm(
             getSecurity(),
