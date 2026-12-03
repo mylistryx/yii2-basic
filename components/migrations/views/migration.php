@@ -1,7 +1,7 @@
 <?= '<?php' . PHP_EOL ?>
 
-use app\components\enums\Tables;
 use app\components\migrations\Migration;
+use app\enums\Tables;
 
 class <?= $className ?> extends Migration
 {
