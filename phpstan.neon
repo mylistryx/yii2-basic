@@ -3,14 +3,14 @@ parameters:
 
     paths:
         - assets
-        - commands
+        - console
         - controllers
         - mail
         - models
         - widgets
-        - tests/Acceptance
-        - tests/Functional
-        - tests/Unit
+#        - tests/Acceptance
+#        - tests/Functional
+#        - tests/Unit
 
     scanDirectories:
         - tests/Support

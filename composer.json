@@ -29,21 +29,21 @@
         "iguazoft/yii2-ui": "^1.1"
     },
     "require-dev": {
-        "larapack/dd": "*",
-        "codeception/c3": "*",
-        "codeception/codeception": "*",
-        "codeception/lib-innerbrowser": "*",
-        "codeception/module-asserts": "*",
-        "codeception/module-filesystem": "*",
-        "codeception/module-phpbrowser": "*",
-        "codeception/module-yii2": "*",
-        "codeception/verify": "*",
-        "phpstan/phpstan": "*",
-        "symfony/process": "*",
-        "yiisoft/yii2-coding-standards": "*",
-        "yiisoft/yii2-debug": "*",
-        "yiisoft/yii2-faker": "*",
-        "yiisoft/yii2-gii": "*"
+        "larapack/dd": "~1.1",
+        "codeception/c3": "~2.0.9",
+        "codeception/codeception": "~5.3.7",
+        "codeception/lib-innerbrowser": "~4.1.1",
+        "codeception/module-asserts": "~3.3.0",
+        "codeception/module-filesystem": "~3.0.2",
+        "codeception/module-phpbrowser": "~3.0.2",
+        "codeception/module-yii2": "~1.1.12",
+        "codeception/verify": "~3.4.0",
+        "phpstan/phpstan": "~2.3.7",
+        "symfony/process": "~6.4.49",
+        "yiisoft/yii2-coding-standards": "~3.0.2",
+        "yiisoft/yii2-debug": "~2.1.28",
+        "yiisoft/yii2-faker": "~2.0.5",
+        "yiisoft/yii2-gii": "~2.2.7"
     },
     "config": {
         "allow-plugins": {
