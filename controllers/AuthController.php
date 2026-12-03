@@ -3,9 +3,7 @@
 namespace app\controllers;
 
 use app\components\controllers\WebController;
-use app\exceptions\AuthFailtureException;
 use app\forms\LoginForm;
-use app\models\AuthLog;
 use Yii;
 use yii\base\Security;
 use yii\filters\AccessControl;

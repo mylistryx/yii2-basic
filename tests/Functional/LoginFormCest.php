@@ -11,7 +11,7 @@ final class LoginFormCest
 {
     public function _before(FunctionalTester $I): void
     {
-        $I->amOnRoute('auth/login');
+        $I->amOnRoute('/auth/login');
     }
 
     public function openLoginPage(FunctionalTester $I): void
