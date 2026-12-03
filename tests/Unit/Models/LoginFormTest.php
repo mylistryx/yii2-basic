@@ -4,12 +4,28 @@ declare(strict_types=1);
 
 namespace app\tests\Unit\Models;
 
+use app\fixtures\IdentityFixture;
 use app\forms\LoginForm;
+use Codeception\Test\Unit;
 use Yii;
+use yii\base\InvalidConfigException;
 use yii\base\Security;
+use yii\di\NotInstantiableException;
+use function codecept_data_dir;
+use function getSecurity;
 
-final class LoginFormTest extends \Codeception\Test\Unit
+final class LoginFormTest extends Unit
 {
+    public function _fixtures(): array
+    {
+        return [
+            'user' => [
+                'class'    => IdentityFixture::class,
+                'dataFile' => codecept_data_dir() . 'identity.php',
+            ],
+        ];
+    }
+
     private $_model;
 
     protected function _after()
@@ -17,10 +33,14 @@ final class LoginFormTest extends \Codeception\Test\Unit
         Yii::$app->user->logout();
     }
 
+    /**
+     * @throws NotInstantiableException
+     * @throws InvalidConfigException
+     */
     public function testLoginNoUser()
     {
         $this->_model = new LoginForm(
-            new Security(),
+            getSecurity(),
             [
                 'username' => 'not_existing_username',
                 'password' => 'not_existing_password',
@@ -31,10 +51,14 @@ final class LoginFormTest extends \Codeception\Test\Unit
         verify(Yii::$app->user->isGuest)->true();
     }
 
+    /**
+     * @throws NotInstantiableException
+     * @throws InvalidConfigException
+     */
     public function testLoginWrongPassword()
     {
-        $this->_model = new \app\forms\LoginForm(
-            new Security(),
+        $this->_model = new LoginForm(
+            getSecurity(),
             [
                 'username' => 'demo',
                 'password' => 'wrong_password',
@@ -46,10 +70,14 @@ final class LoginFormTest extends \Codeception\Test\Unit
         verify($this->_model->errors)->arrayHasKey('password');
     }
 
+    /**
+     * @throws NotInstantiableException
+     * @throws InvalidConfigException
+     */
     public function testLoginCorrect()
     {
         $this->_model = new LoginForm(
-            new Security(),
+            getSecurity(),
             [
                 'username' => 'demo',
                 'password' => 'demo',

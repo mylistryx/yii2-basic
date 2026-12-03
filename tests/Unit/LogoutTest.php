@@ -5,15 +5,34 @@ declare(strict_types=1);
 namespace app\tests\Unit;
 
 use app\controllers\AuthController;
+use app\fixtures\IdentityFixture;
 use app\models\Identity;
 use Codeception\Test\Unit;
 use Yii;
+use yii\base\InvalidConfigException;
 use yii\base\Security;
+use yii\di\NotInstantiableException;
 use yii\web\IdentityInterface;
 use yii\web\View;
+use function codecept_data_dir;
+use function getSecurity;
 
 final class LogoutTest extends Unit
 {
+    public function _fixtures(): array
+    {
+        return [
+            'user' => [
+                'class'    => IdentityFixture::class,
+                'dataFile' => codecept_data_dir() . 'identity.php',
+            ],
+        ];
+    }
+
+    /**
+     * @throws NotInstantiableException
+     * @throws InvalidConfigException
+     */
     public function testRenderLogoutLinkWhenUserIsLoggedIn(): void
     {
         $user = Identity::findIdentity('100');
@@ -21,7 +40,7 @@ final class LogoutTest extends Unit
         $controller = new AuthController(
             'auth',
             Yii::$app,
-            new Security(),
+            getSecurity(),
         );
 
         $view = new View(['context' => $controller]);
