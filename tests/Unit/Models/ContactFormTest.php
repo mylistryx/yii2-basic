@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace app\tests\Unit\Models;
 
+use app\forms\ContactForm;
 use Yii;
 use yii\mail\MessageInterface;
 
@@ -13,13 +14,13 @@ final class ContactFormTest extends \Codeception\Test\Unit
 
     public function testEmailIsSentOnContact()
     {
-        $model = new \app\forms\ContactForm();
+        $model = new ContactForm();
 
         $model->attributes = [
-            'name' => 'Tester',
-            'email' => 'tester@example.com',
-            'subject' => 'very important letter subject',
-            'body' => 'body of current message',
+            'name'       => 'Tester',
+            'email'      => 'tester@example.com',
+            'subject'    => 'very important letter subject',
+            'body'       => 'body of current message',
             'verifyCode' => 'testme',
         ];
 

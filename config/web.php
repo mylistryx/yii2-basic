@@ -1,5 +1,6 @@
 <?php
 
+use app\components\user\WebUser;
 use yii\helpers\ArrayHelper;
 
 $params = ArrayHelper::merge(
@@ -12,6 +13,7 @@ return [
     'basePath'   => dirname(__DIR__),
     'components' => [
         'user'         => [
+            'class'           => WebUser::class,
             'enableAutoLogin' => true,
         ],
         'errorHandler' => [

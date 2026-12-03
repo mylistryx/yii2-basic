@@ -46,7 +46,7 @@ class LoginForm extends Form
         if (!$this->hasErrors()) {
             $user = $this->getIdentity();
 
-            if (!$user || !$this->security->validatePassword($this->password, $user->passwordHash)) {
+            if (!$user || !$this->security->validatePassword($this->password, $user->password_hash)) {
                 $this->addError($attribute, 'Incorrect username or password.');
             }
         }

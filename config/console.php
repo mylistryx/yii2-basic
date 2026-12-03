@@ -1,6 +1,7 @@
 <?php
 
-use yii\console\controllers\MigrateController;
+use app\components\migrations\MigrateController;
+use app\components\rbac\RbacController;
 use yii\faker\FixtureController;
 
 return [
@@ -12,8 +13,10 @@ return [
             'class' => FixtureController::class,
         ],
         'migrate' => [
-            'class'        => MigrateController::class,
-            'templateFile' => '@app/components/migrations/views/migration.php',
+            'class' => MigrateController::class,
+        ],
+        'rbac'    => [
+            'class' => RbacController::class,
         ],
     ],
 ];

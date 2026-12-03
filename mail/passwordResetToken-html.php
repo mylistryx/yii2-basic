@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @var View $this
  * @var Identity $user
@@ -7,7 +8,6 @@
 use app\models\Identity;
 use yii\helpers\Html;
 use yii\web\View;
-
 
 $resetLink = Yii::$app->urlManager->createAbsoluteUrl(['site/reset-password', 'token' => $user->password_reset_token]);
 ?>

@@ -4,23 +4,48 @@ declare(strict_types=1);
 
 namespace app\tests\Unit\Models;
 
+use app\fixtures\IdentityFixture;
 use app\forms\LoginForm;
+use app\tests\Support\UnitTester;
+use Codeception\Test\Unit;
 use Yii;
-use yii\base\Security;
+use yii\base\InvalidConfigException;
+use yii\di\NotInstantiableException;
 
-final class LoginFormTest extends \Codeception\Test\Unit
+use function codecept_data_dir;
+use function getSecurity;
+
+final class LoginFormTest extends Unit
 {
+    protected UnitTester $tester;
+
+    public function _before(): void
+    {
+        $this->tester->haveFixtures(
+            [
+                'identity' => [
+                    'class'    => IdentityFixture::class,
+                    'dataFile' => codecept_data_dir() . 'identity.php',
+                ],
+            ],
+        );
+    }
+
     private $_model;
 
-    protected function _after()
+    protected function _after(): void
     {
         Yii::$app->user->logout();
     }
 
-    public function testLoginNoUser()
+    /**
+     * @throws NotInstantiableException
+     * @throws InvalidConfigException
+     */
+    public function testLoginNoUser(): void
     {
         $this->_model = new LoginForm(
-            new Security(),
+            getSecurity(),
             [
                 'username' => 'not_existing_username',
                 'password' => 'not_existing_password',
@@ -31,10 +56,14 @@ final class LoginFormTest extends \Codeception\Test\Unit
         verify(Yii::$app->user->isGuest)->true();
     }
 
-    public function testLoginWrongPassword()
+    /**
+     * @throws NotInstantiableException
+     * @throws InvalidConfigException
+     */
+    public function testLoginWrongPassword(): void
     {
-        $this->_model = new \app\forms\LoginForm(
-            new Security(),
+        $this->_model = new LoginForm(
+            getSecurity(),
             [
                 'username' => 'demo',
                 'password' => 'wrong_password',
@@ -46,10 +75,14 @@ final class LoginFormTest extends \Codeception\Test\Unit
         verify($this->_model->errors)->arrayHasKey('password');
     }
 
-    public function testLoginCorrect()
+    /**
+     * @throws NotInstantiableException
+     * @throws InvalidConfigException
+     */
+    public function testLoginCorrect(): void
     {
         $this->_model = new LoginForm(
-            new Security(),
+            getSecurity(),
             [
                 'username' => 'demo',
                 'password' => 'demo',

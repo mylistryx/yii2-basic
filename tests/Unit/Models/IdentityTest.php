@@ -4,10 +4,29 @@ declare(strict_types=1);
 
 namespace app\tests\Unit\Models;
 
+use app\fixtures\IdentityFixture;
 use app\models\Identity;
+use app\tests\Support\UnitTester;
+use Codeception\Test\Unit;
 
-final class IdentityTest extends \Codeception\Test\Unit
+use function codecept_data_dir;
+
+final class IdentityTest extends Unit
 {
+    protected UnitTester $tester;
+
+    public function _before(): void
+    {
+        $this->tester->haveFixtures(
+            [
+                'identity' => [
+                    'class'    => IdentityFixture::class,
+                    'dataFile' => codecept_data_dir() . 'identity.php',
+                ],
+            ],
+        );
+    }
+
     public function testFindIdentityById()
     {
         /** @var Identity $user */
