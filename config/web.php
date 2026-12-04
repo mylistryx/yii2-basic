@@ -22,7 +22,7 @@ return [
         'urlManager'   => [
             'enablePrettyUrl' => true,
             'showScriptName'  => false,
-            'rules'           => require __DIR__ . '/routes.php',
+            'rules'           => require __DIR__ . '/rules.php',
         ],
     ],
     'params'     => $params,

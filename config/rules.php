@@ -19,9 +19,10 @@ $signupGroup = new GroupUrlRule([
 ]);
 
 return [
-    ''         => '/site/index',
+    '/'        => '/site/index',
     '/about'   => '/site/about',
     '/contact' => '/contact/index',
+//    '/shop'    => '/shop/index',
     $authGroup,
     $signupGroup,
 ];

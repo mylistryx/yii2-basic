@@ -1,6 +1,6 @@
 <?php
 
-namespace app\console\controllers;
+namespace app\console;
 
 use app\components\controllers\ConsoleController;
 use app\models\Identity\Identity;

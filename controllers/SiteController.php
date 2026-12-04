@@ -17,13 +17,13 @@ final class SiteController extends WebController
     public function actions(): array
     {
         return [
-            'error' => [
+            'error'   => [
                 'class' => ErrorAction::class,
             ],
             'captcha' => [
-                'class' => CaptchaAction::class,
+                'class'           => CaptchaAction::class,
                 'fixedVerifyCode' => YII_ENV_TEST ? 'testme' : null,
-                'transparent' => true,
+                'transparent'     => true,
             ],
         ];
     }
@@ -36,5 +36,10 @@ final class SiteController extends WebController
     public function actionAbout(): Response
     {
         return $this->render('about');
+    }
+
+    public function __call($name, $params = []): Response
+    {
+        print_r($name);
     }
 }

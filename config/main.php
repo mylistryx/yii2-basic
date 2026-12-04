@@ -1,5 +1,6 @@
 <?php
 
+use app\modules\shop\ShopModule;
 use yii\caching\FileCache;
 use yii\log\FileTarget;
 use yii\rbac\DbManager;
@@ -10,12 +11,17 @@ return [
         '@bower' => '@vendor/bower-asset',
         '@npm'   => '@vendor/npm-asset',
     ],
-    'bootstrap'  => ['log'],
+    'bootstrap'  => ['log', 'shops'],
+    'modules'    => [
+        'shops' => [
+            'class' => ShopModule::class,
+        ],
+    ],
     'components' => [
-        'cache' => [
+        'cache'       => [
             'class' => FileCache::class,
         ],
-        'log'   => [
+        'log'         => [
             'traceLevel' => YII_DEBUG ? 3 : 0,
             'targets'    => [
                 [
@@ -24,7 +30,7 @@ return [
                 ],
             ],
         ],
-        'authManager'  => [
+        'authManager' => [
             'class' => DbManager::class,
         ],
     ],

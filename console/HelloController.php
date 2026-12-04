@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace app\console\controllers;
+namespace app\console;
 
 use yii\console\Controller;
 use yii\console\ExitCode;

@@ -12,7 +12,7 @@ use yii\web\View;
  */
 
 
-$items = [
+$leftItems = [
     [
         'label' => 'Home',
         'url' => ['/site/index'],
@@ -25,6 +25,13 @@ $items = [
         'label' => 'Contact',
         'url' => ['/contact/index'],
     ],
+    [
+        'label' => 'Shop',
+        'url' => ['/shops/site/index'],
+    ],
+];
+
+$rightItems = [
     [
         'label' => 'Signup',
         'url' => ['/signup/index'],
@@ -59,14 +66,21 @@ $items = [
         [
             'options' => ['class' => 'navbar-nav me-auto'],
             'encodeLabels' => false,
-            'items' => $items,
+            'items' => $leftItems,
+        ],
+    ) ?>
+    <?= Nav::widget(
+        [
+            'options' => ['class' => 'navbar-nav ms-auto'],
+            'encodeLabels' => false,
+            'items' => $rightItems,
         ],
     ) ?>
     <?= Html::button(
         '&#127769;',
         [
             'id' => 'theme-toggle',
-            'class' => 'btn btn-link nav-link fs-5',
+            'class' => 'btn btn-link nav-link',
             'aria-label' => 'Switch to dark mode',
         ],
     ) ?>

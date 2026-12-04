@@ -8,12 +8,14 @@ class IdentitySearch extends Identity
 {
     public function rules(): array
     {
-        return [];
+        return [
+            [['id', 'username', 'email'], 'string'],
+        ];
     }
 
     public function search(array $params = []): ActiveDataProvider
     {
-        $query = static::find();
+        $query = Identity::find();
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
         ]);
