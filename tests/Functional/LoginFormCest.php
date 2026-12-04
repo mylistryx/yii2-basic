@@ -5,9 +5,8 @@ declare(strict_types=1);
 namespace app\tests\Functional;
 
 use app\fixtures\IdentityFixture;
-use app\models\Identity;
+use app\models\Identity\Identity;
 use app\tests\Support\FunctionalTester;
-
 use function codecept_data_dir;
 
 final class LoginFormCest

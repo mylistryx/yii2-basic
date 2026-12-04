@@ -10,10 +10,6 @@ use yii\behaviors\BlameableBehavior;
 use yii\db\ActiveQuery;
 use yii\db\ActiveQueryInterface;
 use yii\db\ActiveRecord as BaseActiveRecord;
-use function array_key_exists;
-use function is_array;
-use const SORT_ASC;
-use const SORT_DESC;
 
 /**
  * @inheritDoc

@@ -2,12 +2,13 @@
 
 declare(strict_types=1);
 
-namespace app\models;
+namespace app\models\Identity;
 
 use app\components\db\ActiveRecord;
 use yii\base\Exception;
 use yii\base\InvalidConfigException;
 use yii\di\NotInstantiableException;
+use yii\helpers\ArrayHelper;
 use yii\web\IdentityInterface;
 
 /**
@@ -17,6 +18,8 @@ use yii\web\IdentityInterface;
  * @property string $password_hash
  * @property string $auth_key
  * @property string $access_token
+ * @property string $verification_token
+ * @property string $password_reset_token
  * @property string $created_at
  * @property string $updated_at
  *
@@ -31,6 +34,24 @@ class Identity extends ActiveRecord implements IdentityInterface
     public string|false $createdAtAttribute = 'created_at';
     public string|false $updatedAtAttribute = 'updated_at';
 
+    /**
+     * @throws NotInstantiableException
+     * @throws InvalidConfigException
+     * @throws Exception
+     */
+    public function rules(): array
+    {
+        return ArrayHelper::merge(parent::rules(), [
+            ['auth_key', 'default', 'value' => getSecurity()->generateRandomString()],
+            ['access_token', 'default', 'value' => getSecurity()->generateRandomString()],
+        ]);
+    }
+
+    public static function find(): IdentityQuery
+    {
+        return new IdentityQuery(self::class);
+    }
+
     public static function findIdentity($id): ?static
     {
         return static::findOne($id);
@@ -39,6 +60,16 @@ class Identity extends ActiveRecord implements IdentityInterface
     public static function findIdentityByAccessToken($token, $type = null): ?static
     {
         return static::findOne(['access_token' => $token]);
+    }
+
+    public static function findByVerificationToken(string $token): ?Identity
+    {
+        return Identity::findOne(['verification_token' => $token]);
+    }
+
+    public static function findByPasswordResetToken(string $token): ?Identity
+    {
+        return Identity::findOne(['password_reset_token' => $token]);
     }
 
     public static function findByUsername(string $username): ?static
@@ -72,14 +103,5 @@ class Identity extends ActiveRecord implements IdentityInterface
     public function setPassword(string $password): void
     {
         $this->password_hash = getSecurity()->generatePasswordHash($password);
-    }
-
-    /**
-     * @throws NotInstantiableException
-     * @throws InvalidConfigException
-     */
-    public function validatePassword(string $password): bool
-    {
-        return getSecurity()->validatePassword($password, $this->password_hash);
     }
 }

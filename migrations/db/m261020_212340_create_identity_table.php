@@ -1,7 +1,5 @@
 <?php
 
-namespace app\migrations\db;
-
 use app\components\migrations\Migration;
 use app\enums\Tables;
 
@@ -13,14 +11,16 @@ class m261020_212340_create_identity_table extends Migration
     public function safeUp(): void
     {
         $this->createTable(Tables::Identity->value, [
-            'id'            => $this->primaryKey(),
-            'username'      => $this->string()->notNull()->unique(),
-            'email'         => $this->string()->null()->unique(),
-            'password_hash' => $this->string()->notNull(),
-            'auth_key'      => $this->string()->notNull()->unique(),
-            'access_token'  => $this->string()->null()->unique(),
-            'created_at'    => $this->dateTime()->notNull(),
-            'updated_at'    => $this->dateTime()->notNull(),
+            'id'                   => $this->primaryKey(),
+            'username'             => $this->string()->notNull()->unique(),
+            'email'                => $this->string()->null()->unique(),
+            'password_hash'        => $this->string()->notNull(),
+            'auth_key'             => $this->string()->notNull()->unique(),
+            'access_token'         => $this->string()->null()->unique(),
+            'verification_token'   => $this->string()->null()->unique(),
+            'password_reset_token' => $this->string()->null()->unique(),
+            'created_at'           => $this->dateTime()->notNull(),
+            'updated_at'           => $this->dateTime()->notNull(),
         ]);
     }
 

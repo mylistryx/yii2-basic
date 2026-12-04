@@ -6,14 +6,13 @@ namespace app\tests\Unit;
 
 use app\controllers\AuthController;
 use app\fixtures\IdentityFixture;
-use app\models\Identity;
+use app\models\Identity\Identity;
 use app\tests\Support\UnitTester;
 use Codeception\Test\Unit;
 use Yii;
 use yii\base\InvalidConfigException;
 use yii\di\NotInstantiableException;
 use yii\web\View;
-
 use function codecept_data_dir;
 use function getSecurity;
 
