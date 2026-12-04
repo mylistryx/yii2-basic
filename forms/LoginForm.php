@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace app\forms;
 
 use app\components\forms\Form;
-use app\models\Identity;
+use app\models\Identity\Identity;
 use Yii;
 use yii\base\Security;
 
@@ -59,7 +59,7 @@ class LoginForm extends Form
     public function login(): bool
     {
         if ($this->validate()) {
-            return Yii::$app->user->login($this->getIdentity(), $this->rememberMe ? 3600 * 24 * 30 : 0);
+            return Yii::$app->user->login($this->getIdentity(), $this->rememberMe ? Yii::$app->params['identity.rememberMeDuration'] : 0);
         }
 
         return false;

@@ -26,6 +26,11 @@ $items = [
         'url' => ['/contact/index'],
     ],
     [
+        'label' => 'Signup',
+        'url' => ['/signup/index'],
+        'visible' => Yii::$app->user->isGuest,
+    ],
+    [
         'label' => 'Login',
         'url' => ['/auth/login'],
         'visible' => Yii::$app->user->isGuest,

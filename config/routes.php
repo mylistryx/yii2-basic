@@ -10,9 +10,18 @@ $authGroup = new GroupUrlRule([
     ],
 ]);
 
+$signupGroup = new GroupUrlRule([
+    'routePrefix' => '/signup',
+    'rules'       => [
+        'signup'       => 'index',
+        'verify-email' => 'verify-email',
+    ],
+]);
+
 return [
     ''         => '/site/index',
     '/about'   => '/site/about',
     '/contact' => '/contact/index',
     $authGroup,
+    $signupGroup,
 ];

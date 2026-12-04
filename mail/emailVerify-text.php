@@ -2,15 +2,15 @@
 
 /**
  * @var View $this
- * @var Identity $user
+ * @var \app\models\Identity\Identity $identity
  */
 
-use app\models\Identity;
+use app\models\Identity\Identity;
 use yii\web\View;
 
-$verifyLink = Yii::$app->urlManager->createAbsoluteUrl(['site/verify-email', 'token' => $user->verification_token]);
+$verifyLink = Yii::$app->urlManager->createAbsoluteUrl(['/signup/verify-email', 'token' => $identity->verification_token]);
 ?>
-Hello <?= $user->username ?>,
+Hello <?= $identity->username ?>,
 
 Follow the link below to verify your email:
 
