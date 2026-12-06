@@ -2,7 +2,6 @@
 
 use app\components\migrations\Migration;
 use app\enums\Tables;
-use app\models\Identity\Identity;
 
 class m261020_212340_create_identity_table extends Migration
 {

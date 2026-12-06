@@ -12,14 +12,14 @@ use yii\helpers\ArrayHelper;
 use yii\web\IdentityInterface;
 
 /**
- * @property int|string $id
+ * @property string $id
  * @property string $username
  * @property string $email
  * @property string $password_hash
  * @property string $auth_key
  * @property string $access_token
- * @property string $verification_token
- * @property string $password_reset_token
+ * @property null|string $verification_token
+ * @property null|string $password_reset_token
  * @property string $created_at
  * @property string $updated_at
  *
@@ -64,12 +64,12 @@ class Identity extends ActiveRecord implements IdentityInterface
 
     public static function findByVerificationToken(string $token): ?Identity
     {
-        return Identity::findOne(['verification_token' => $token]);
+        return static::findOne(['verification_token' => $token]);
     }
 
     public static function findByPasswordResetToken(string $token): ?Identity
     {
-        return Identity::findOne(['password_reset_token' => $token]);
+        return static::findOne(['password_reset_token' => $token]);
     }
 
     public static function findByUsername(string $username): ?static

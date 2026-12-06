@@ -4,6 +4,7 @@ namespace app\components\db;
 
 use app\components\behaviors\DateTimeBehavior;
 use app\components\behaviors\UuidBehavior;
+use app\components\enums\TablesEnumInterface;
 use Exception;
 use Yii;
 use yii\behaviors\BlameableBehavior;
@@ -23,6 +24,13 @@ abstract class ActiveRecord extends BaseActiveRecord
     public string|false $createdByAttribute = false;
     public string|false $updatedByAttribute = false;
     public string|false $isActiveAttribute = false;
+
+    public static TablesEnumInterface $table;
+
+    public static function tableName(): string
+    {
+        return static::$table->value;
+    }
 
     /**
      * @return array

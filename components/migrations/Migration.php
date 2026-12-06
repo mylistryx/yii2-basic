@@ -2,7 +2,7 @@
 
 namespace app\components\migrations;
 
-use app\components\enums\TablesListEnumInterface;
+use app\components\enums\TablesEnumInterface;
 use yii\db\ColumnSchemaBuilder;
 
 class Migration extends \yii\db\Migration
@@ -17,20 +17,44 @@ class Migration extends \yii\db\Migration
         return $this->string(36)->notNull()->append('PRIMARY KEY');
     }
 
-    public function addFK(TablesListEnumInterface $fromTable, TablesListEnumInterface $toTable, ?string $onDelete = null, ?string $onUpdate = null): void
-    {
+    public function addFK(
+        TablesEnumInterface $fromTable,
+        TablesEnumInterface $toTable,
+        ?string $onDelete = null,
+        ?string $onUpdate = null,
+        null|string|array $columns = null,
+        string|array $refColumns = 'id',
+    ): void {
+        $columns = $columns ?? sprintf('%s_id', $toTable->value);
+
         $this->addForeignKey(
             $this->generateFkName($fromTable, $toTable),
-            $fromTable->value,
-            sprintf('%s_id', $toTable->value),
-            $toTable->value,
-            'id',
+            $fromTable,
+            $columns,
+            $toTable,
+            $refColumns,
             $onDelete,
             $onUpdate,
         );
     }
 
-    public function dropFk(TablesListEnumInterface $table, TablesListEnumInterface $relatedTable): void
+    /**
+     * @param string|TablesEnumInterface $table
+     * @param string|TablesEnumInterface $refTable
+     */
+    public function addForeignKey($name, $table, $columns, $refTable, $refColumns, $delete = null, $update = null): void
+    {
+        if ($table instanceof TablesEnumInterface) {
+            $table = $table->value;
+        }
+
+        if ($refTable instanceof TablesEnumInterface) {
+            $refTable = $refTable->value;
+        }
+        parent::addForeignKey($name, $table, $columns, $refTable, $refColumns, $delete, $update);
+    }
+
+    public function dropFk(TablesEnumInterface $table, TablesEnumInterface $relatedTable): void
     {
         $this->dropForeignKey(
             $this->generateFkName($table, $relatedTable),
@@ -38,7 +62,19 @@ class Migration extends \yii\db\Migration
         );
     }
 
-    protected function generateFkName(TablesListEnumInterface $table, TablesListEnumInterface $relatedTable): string
+    /**
+     * @inheritDoc
+     * @param string|TablesEnumInterface $table
+     */
+    public function dropForeignKey($name, $table): void
+    {
+        if ($table instanceof TablesEnumInterface) {
+            $table = $table->value;
+        }
+        parent::dropForeignKey($name, $table);
+    }
+
+    protected function generateFkName(TablesEnumInterface $table, TablesEnumInterface $relatedTable): string
     {
         return sprintf(
             'FK_%s_%sId__%s_Id',
@@ -48,19 +84,19 @@ class Migration extends \yii\db\Migration
         );
     }
 
-    public function createIdx(TablesListEnumInterface $table, string|array $column, bool $unique = false): void
+    public function createIdx(TablesEnumInterface $table, string|array $column, bool $unique = false): void
     {
         $idxName = $this->generateIndexName($table, $column, $unique);
         parent::createIndex($idxName, $table->value, $column, $unique);
     }
 
-    public function dropIdx(TablesListEnumInterface $table, string|array $column, bool $unique = false): void
+    public function dropIdx(TablesEnumInterface $table, string|array $column, bool $unique = false): void
     {
         $idxName = $this->generateIndexName($table, $column, $unique);
         parent::dropIndex($idxName, $table->value);
     }
 
-    protected function generateIndexName(TablesListEnumInterface $table, string|array $column, bool $unique): string
+    protected function generateIndexName(TablesEnumInterface $table, string|array $column, bool $unique): string
     {
         $pattern = $unique ? 'U_idx__%s_%s' : 'idx__%s_%s';
         if (is_array($column)) {
@@ -75,21 +111,17 @@ class Migration extends \yii\db\Migration
 
     public function dropTableIfExists($table): void
     {
-        if ($table instanceof TablesListEnumInterface) {
-            $table = $table->value;
-        }
-
         parent::dropTable($table . ' IF EXISTS');
     }
 
     /**
      * @inheritDoc
-     * @param string|TablesListEnumInterface $table
+     * @param string|TablesEnumInterface $table
      */
     public function createTable($table, $columns, $options = null): void
     {
 
-        if ($table instanceof TablesListEnumInterface) {
+        if ($table instanceof TablesEnumInterface) {
             $table = $table->value;
         }
 
@@ -98,18 +130,18 @@ class Migration extends \yii\db\Migration
 
     /**
      * @inheritDoc
-     * @param string|TablesListEnumInterface $table
+     * @param string|TablesEnumInterface $table
      */
     public function dropTable($table): void
     {
-        if ($table instanceof TablesListEnumInterface) {
+        if ($table instanceof TablesEnumInterface) {
             $table = $table->value;
         }
 
         parent::dropTable($table);
     }
 
-    public function addPk(TablesListEnumInterface $table, array|string $columns): void
+    public function addPk(TablesEnumInterface $table, array|string $columns): void
     {
         $this->addPrimaryKey('PRIMARY-' . $table->name, $table->value, $columns);
     }
