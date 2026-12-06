@@ -60,4 +60,12 @@ enum Tables: string implements TablesEnumInterface
      * Юр.лица
      */
     case Legal = 'legal';
+    /**
+     * Доставка
+     */
+    case Delivery = 'delivery';
+    /**
+     * Подарок
+     */
+    case Present = 'present';
 }

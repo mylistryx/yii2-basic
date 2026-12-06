@@ -13,6 +13,7 @@ class m261205_143106_create_table__discount extends Migration
             'value'       => $this->integer()->notNull(),
             'starts_at'   => $this->dateTime()->notNull(),
             'expires_at'  => $this->dateTime()->notNull(),
+            'is_active'   => $this->boolean()->notNull(),
             'created_at'  => $this->dateTime()->notNull(),
             'updated_at'  => $this->dateTime()->notNull(),
         ]);
