@@ -41,13 +41,6 @@ class ProductCategory extends ActiveRecord
         return ArrayHelper::merge(parent::attributeLabels(), []);
     }
 
-    public function relations(): array
-    {
-        return ArrayHelper::merge(parent::relations(), [
-            'ParentProductCategory' => ProductCategory::class,
-        ]);
-    }
-
     public static function find(): ProductCategoryQuery
     {
         return new ProductCategoryQuery(static::class);

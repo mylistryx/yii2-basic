@@ -8,8 +8,6 @@ use app\components\enums\TablesEnumInterface;
 use Exception;
 use Yii;
 use yii\behaviors\BlameableBehavior;
-use yii\db\ActiveQuery;
-use yii\db\ActiveQueryInterface;
 use yii\db\ActiveRecord as BaseActiveRecord;
 
 /**
@@ -77,27 +75,6 @@ abstract class ActiveRecord extends BaseActiveRecord
             $rules[] = [$this->isActiveAttribute, 'boolean'];
         }
         return $rules;
-    }
-
-    public function relations(): array
-    {
-        return [];
-    }
-
-    public function getRelation($name, $throwException = true): ActiveQueryInterface|ActiveQuery|null
-    {
-        $relations = $this->relations();
-        if (array_key_exists($name, $relations)) {
-            $relation = $relations[$name];
-
-            if (is_array($relation)) {
-                return $this->hasMany($relation[0], [$name . '_id' => 'id']);
-            }
-
-            return $this->hasOne($relation, ['id' => $name . '_id']);
-        }
-
-        return parent::getRelation($name, $throwException);
     }
 
     public function attributeLabels(): array

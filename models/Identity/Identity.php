@@ -34,6 +34,11 @@ class Identity extends ActiveRecord implements IdentityInterface
     public string|false $createdAtAttribute = 'created_at';
     public string|false $updatedAtAttribute = 'updated_at';
 
+    public function behaviors(): array
+    {
+        return ArrayHelper::merge(parent::behaviors(), []);
+    }
+
     /**
      * @throws NotInstantiableException
      * @throws InvalidConfigException

@@ -4,14 +4,20 @@ namespace app\models\Product;
 
 use app\components\db\ActiveRecord;
 use app\enums\ShopTables;
+use app\models\ProductCategory;
+use app\models\ProductCategoryProduct\ProductCategoryProduct;
+use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 
 /**
- * @property int $id
+ * @property string $id
  * @property string $name
+ * @property null|string $description
+ * @property integer $price
+ * @property string $created_at
+ * @property string $updated_at
+ *
  * @property-read string $shortName
- * @property float $price
- * @property-read float $priceFormated
  */
 class Product extends ActiveRecord
 {
@@ -32,11 +38,6 @@ class Product extends ActiveRecord
         return $short;
     }
 
-    public function getPriceFormated(): string
-    {
-        return number_format($this->price, 2, '.', ' ');
-    }
-
     public function rules(): array
     {
         return ArrayHelper::merge(parent::rules(), []);
@@ -52,13 +53,18 @@ class Product extends ActiveRecord
         return ArrayHelper::merge(parent::attributeLabels(), []);
     }
 
-    public function relations(): array
-    {
-        return ArrayHelper::merge(parent::relations(), []);
-    }
-
     public static function find(): ProductQuery
     {
         return new ProductQuery(static::class);
+    }
+
+    public function getProductCategoryProducts(): ActiveQuery
+    {
+        return $this->hasMany(ProductCategoryProduct::class, ['product_id' => 'id']);
+    }
+
+    public function getProductCategories(): ActiveQuery
+    {
+        return $this->hasMany(ProductCategory::class, ['product_id' => 'id'])->via('ProductCategoryProduct');
     }
 }

@@ -45,14 +45,6 @@ class Cart extends ActiveRecord
         return ArrayHelper::merge(parent::attributeLabels(), []);
     }
 
-    public function relations(): array
-    {
-        return ArrayHelper::merge(parent::relations(), [
-            'Identity'  => Identity::class,
-            'Promocode' => Promocode::class,
-        ]);
-    }
-
     public static function find(): CartQuery
     {
         return new CartQuery(static::class);
