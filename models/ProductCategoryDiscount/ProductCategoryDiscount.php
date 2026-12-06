@@ -6,7 +6,7 @@ use app\components\enums\TablesEnumInterface;
 use app\enums\Tables;
 use yii\helpers\ArrayHelper;
 
-class Discount extends ActiveRecord
+class ProductCategoryDiscount extends ActiveRecord
 {
     public static ?TablesEnumInterface $table = Tables::Present;
 

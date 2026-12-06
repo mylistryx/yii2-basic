@@ -1,10 +1,10 @@
 <?php
 
-namespace app\models\Discount;
+namespace app\models\Order;
 
 use yii\data\ActiveDataProvider;
 
-class DiscountSearch extends Discount
+class LegalSearch extends Legal
 {
     public function rules(): array
     {
@@ -13,7 +13,7 @@ class DiscountSearch extends Discount
 
     public function search($params = []): ActiveDataProvider
     {
-        $query = Discount::find();
+        $query = Legal::find();
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
