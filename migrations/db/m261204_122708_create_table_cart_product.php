@@ -18,7 +18,7 @@ class m261204_122708_create_table_cart_product extends Migration
         $this->addPk(Tables::CartProduct, ['cart_id', 'product_id']);
 
         $this->addFK(Tables::CartProduct, Tables::Cart, 'CASCADE', 'CASCADE');
-        $this->addFK(Tables::CartProduct, Tables::Product, 'SET NULL', 'SET NULL');
+        $this->addFK(Tables::CartProduct, Tables::Product, 'CASCADE', 'CASCADE');
     }
 
     public function safeDown(): void

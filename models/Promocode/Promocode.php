@@ -25,7 +25,14 @@ class Promocode extends ActiveRecord
 
     public function rules(): array
     {
-        return ArrayHelper::merge(parent::rules(), []);
+        return ArrayHelper::merge(parent::rules(), [
+            [['code', 'value', 'starts_at', 'expires_at'], 'required'],
+            ['code', 'string', 'min' => 4, 'max' => 20],
+            ['code', 'unique'],
+            ['value', 'integer', 'min' => 1],
+            ['starts_at', 'date', 'format' => 'php:Y-m-d'],
+            ['expires_at', 'date', 'format' => 'php:Y-m-d'],
+        ]);
     }
 
     public function behaviors(): array

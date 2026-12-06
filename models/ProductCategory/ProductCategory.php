@@ -28,7 +28,13 @@ class ProductCategory extends ActiveRecord
 
     public function behaviors(): array
     {
-        return ArrayHelper::merge(parent::behaviors(), []);
+        return ArrayHelper::merge(parent::behaviors(), [
+            ['name', 'required'],
+            ['name', 'string', 'max' => 255],
+            ['description', 'string', 'skipOnEmpty' => true],
+            ['parent_id', 'string', 'skipOnEmpty' => true],
+            ['parent_id', 'exist', 'skipOnEmpty' => true, 'targetClass' => ProductCategory::class, 'targetAttribute' => 'id'],
+        ]);
     }
 
     public function rules(): array

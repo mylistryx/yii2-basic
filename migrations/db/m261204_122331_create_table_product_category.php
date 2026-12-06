@@ -12,7 +12,7 @@ class m261204_122331_create_table_product_category extends Migration
             'parent_id'   => $this->uuid(),
             'name'        => $this->string()->notNull()->unique(),
             'description' => $this->string()->notNull(),
-            'is_active'   => $this->boolean()->notNull()->defaultValue(true),
+            'is_active'   => $this->boolean()->notNull(),
             'created_at'  => $this->dateTime()->notNull(),
             'updated_at'  => $this->dateTime()->notNull(),
         ]);
@@ -29,6 +29,7 @@ class m261204_122331_create_table_product_category extends Migration
     public function safeDown(): void
     {
         $this->dropFk(Tables::ProductCategory, Tables::ProductCategory);
+
         $this->dropTable(Tables::ProductCategory);
     }
 }

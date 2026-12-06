@@ -3,7 +3,7 @@
 namespace app\models\Product;
 
 use app\components\db\ActiveRecord;
-use app\enums\ShopTables;
+use app\enums\Tables;
 use app\models\ProductCategory;
 use app\models\ProductCategoryProduct\ProductCategoryProduct;
 use yii\db\ActiveQuery;
@@ -18,6 +18,9 @@ use yii\helpers\ArrayHelper;
  * @property string $updated_at
  *
  * @property-read string $shortName
+ *
+ * @property ProductCategoryProduct[]|array $productCategoryProducts
+ * @property ProductCategory[]|array $productCategories
  */
 class Product extends ActiveRecord
 {
@@ -26,21 +29,17 @@ class Product extends ActiveRecord
 
     public static function tableName(): string
     {
-        return ShopTables::Product->value;
-    }
-
-    public function getShortName(): string
-    {
-        $maxLength = 90;
-        $length = mb_strlen($this->name);
-        $short = mb_substr($this->name, 0, $maxLength);
-        if ($length > $maxLength) $short .= '...';
-        return $short;
+        return Tables::Product->value;
     }
 
     public function rules(): array
     {
-        return ArrayHelper::merge(parent::rules(), []);
+        return ArrayHelper::merge(parent::rules(), [
+            [['name', 'price'], 'required'],
+            ['name', 'string', 'max' => 255],
+            ['description', 'string', 'skipOnEmpty' => true],
+            ['price', 'integer', 'min' => 1],
+        ]);
     }
 
     public function behaviors(): array
@@ -65,6 +64,15 @@ class Product extends ActiveRecord
 
     public function getProductCategories(): ActiveQuery
     {
-        return $this->hasMany(ProductCategory::class, ['product_id' => 'id'])->via('ProductCategoryProduct');
+        return $this->hasMany(ProductCategory::class, ['product_category_id' => 'id'])->via('ProductCategoryProducts');
+    }
+
+    public function getShortName(): string
+    {
+        $maxLength = 90;
+        $length = mb_strlen($this->name);
+        $short = mb_substr($this->name, 0, $maxLength);
+        if ($length > $maxLength) $short .= '...';
+        return $short;
     }
 }

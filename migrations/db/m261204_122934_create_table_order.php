@@ -8,11 +8,12 @@ class m261204_122934_create_table_order extends Migration
     public function safeUp(): void
     {
         $this->createTable(Tables::Order, [
-            'id'          => $this->uuidPK(),
-            'cart_id'     => $this->uuid()->notNull(),
-            'identity_id' => $this->uuid()->null(),
-            'created_at'  => $this->dateTime()->notNull(),
-            'updated_at'  => $this->dateTime()->notNull(),
+            'id'             => $this->uuidPK(),
+            'cart_id'        => $this->uuid()->notNull(),
+            'identity_id'    => $this->uuid()->null(),
+            'current_status' => $this->integer()->notNull(),
+            'created_at'     => $this->dateTime()->notNull(),
+            'updated_at'     => $this->dateTime()->notNull(),
         ]);
 
         $this->addFK(Tables::Order, Tables::Cart);

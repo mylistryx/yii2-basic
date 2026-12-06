@@ -6,19 +6,23 @@ use app\components\db\ActiveRecord;
 use app\models\Identity\Identity;
 use app\models\Promocode\Promocode;
 use app\enums\Tables;
+use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 
 /**
  * @property string $id
  * @property null|string $identity_id
- * @property string $promocode_id
- * @property float $sum
- * @property float $discount
+ * @property null|string $promocode_id
+ * @property int $amount
+ * @property int $discount
  * @property string $created_at
  * @property string $updated_at
  *
- * @property Identity|null $Identity
- * @property Promocode|null $Promocode
+ * @property-read Identity|null $identity
+ * @see self::getIdentity()
+ *
+ * @property-read Promocode|null $promocode
+ * @see self::getPromocode()
  */
 class Cart extends ActiveRecord
 {
@@ -32,7 +36,12 @@ class Cart extends ActiveRecord
 
     public function rules(): array
     {
-        return ArrayHelper::merge(parent::rules(), []);
+        return ArrayHelper::merge(parent::rules(), [
+            ['amount', 'integer', 'min' => 1],
+            ['discount', 'integer', 'min' => 0],
+            ['identity_id', 'exist', 'targetRelation' => 'identity', 'id', 'skipOnEmpty' => true],
+            ['promocode_id', 'exist', 'targetRelation' => 'promocode', 'skipOnEmpty' => true],
+        ]);
     }
 
     public function behaviors(): array
@@ -48,5 +57,15 @@ class Cart extends ActiveRecord
     public static function find(): CartQuery
     {
         return new CartQuery(static::class);
+    }
+
+    public function getIdentity(): ActiveQuery
+    {
+        return $this->hasOne(Identity::class, ['identity_' => 'id']);
+    }
+
+    public function getPromocode(): ActiveQuery
+    {
+        return $this->hasOne(Promocode::class, ['promocode_id' => 'id']);
     }
 }

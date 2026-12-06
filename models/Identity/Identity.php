@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace app\models\Identity;
 
 use app\components\db\ActiveRecord;
+use app\models\Cart\Cart;
+use app\traits\IdentityTrait;
 use yii\base\Exception;
 use yii\base\InvalidConfigException;
+use yii\db\ActiveQuery;
 use yii\di\NotInstantiableException;
 use yii\helpers\ArrayHelper;
 use yii\web\IdentityInterface;
@@ -23,14 +26,13 @@ use yii\web\IdentityInterface;
  * @property string $created_at
  * @property string $updated_at
  *
- * @property-read $authKey
- * @see self::getAuthKey()
- *
- * @property-write $password
- * @see self::setPassword()
+ * @property-read Cart|null $cart
+ * @see self::getCart()
  */
 class Identity extends ActiveRecord implements IdentityInterface
 {
+    use IdentityTrait;
+
     public string|false $createdAtAttribute = 'created_at';
     public string|false $updatedAtAttribute = 'updated_at';
 
@@ -47,6 +49,10 @@ class Identity extends ActiveRecord implements IdentityInterface
     public function rules(): array
     {
         return ArrayHelper::merge(parent::rules(), [
+            [['name', 'email', 'password_hash'], 'required'],
+            ['name', 'string', 'min' => 2, 'max' => 15],
+            ['password_hash', 'string', 'min' => 8, 'max' => 255],
+            ['email', 'email'],
             ['auth_key', 'default', 'value' => getSecurity()->generateRandomString()],
             ['access_token', 'default', 'value' => getSecurity()->generateRandomString()],
         ]);
@@ -57,56 +63,8 @@ class Identity extends ActiveRecord implements IdentityInterface
         return new IdentityQuery(self::class);
     }
 
-    public static function findIdentity($id): ?static
+    public function getCart(): ActiveQuery
     {
-        return static::findOne($id);
-    }
-
-    public static function findIdentityByAccessToken($token, $type = null): ?static
-    {
-        return static::findOne(['access_token' => $token]);
-    }
-
-    public static function findByVerificationToken(string $token): ?Identity
-    {
-        return static::findOne(['verification_token' => $token]);
-    }
-
-    public static function findByPasswordResetToken(string $token): ?Identity
-    {
-        return static::findOne(['password_reset_token' => $token]);
-    }
-
-    public static function findByUsername(string $username): ?static
-    {
-        return static::findOne(['username' => $username]);
-    }
-
-    public static function findByEmail(string $email): ?static
-    {
-        return static::findOne(['email' => $email]);
-    }
-
-    public function getId(): int|string
-    {
-        return $this->id;
-    }
-
-    public function getAuthKey(): string
-    {
-        return $this->auth_key;
-    }
-
-    public function validateAuthKey($authKey): bool
-    {
-        return $this->authKey === $authKey;
-    }
-
-    /**
-     * @throws Exception
-     */
-    public function setPassword(string $password): void
-    {
-        $this->password_hash = getSecurity()->generatePasswordHash($password);
+        return $this->hasOne(Cart::class, ['id' => 'identity_id']);
     }
 }

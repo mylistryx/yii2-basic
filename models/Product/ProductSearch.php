@@ -5,11 +5,17 @@ namespace app\models\Product;
 use app\models\CartProduct\CartProduct;
 use yii\data\ActiveDataProvider;
 
+/**
+ * @inheritDoc
+ */
 class ProductSearch extends CartProduct
 {
     public function rules(): array
     {
-        return [];
+        return [
+            [['id', 'name', 'description', 'created_at', 'updated_at'], 'string'],
+            ['price', 'number'],
+        ];
     }
 
     public function search($params = []): ActiveDataProvider
