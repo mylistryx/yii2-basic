@@ -5,7 +5,7 @@ namespace app\components\controllers;
 use yii\rest\Controller;
 use yii\web\Response;
 
-abstract class ApiController extends Controller
+abstract class ApiController extends WebController
 {
     public function behaviors(): array
     {

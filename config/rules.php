@@ -18,11 +18,39 @@ $signupGroup = new GroupUrlRule([
     ],
 ]);
 
+$adminGroup = new GroupUrlRule([
+    'prefix' => '/admin',
+    'rules'  => [
+        ''                      => 'site/index',
+        '<controller>/<action>' => '<controller>/<action>',
+    ],
+]);
+
+$apiGroup = new GroupUrlRule([
+    'prefix'      => 'api',
+//    'routePrefix' => 'api',
+    'rules'       => [
+        '' => 'site/index',
+        '<controller>/<action>' => '<controller>/<action>',
+    ],
+]);
+
+$shopGroup = new GroupUrlRule([
+    'prefix'      => 'shop',
+//    'routePrefix' => 'api',
+    'rules'       => [
+        '' => 'site/index',
+        '<controller>/<action>' => '<controller>/<action>',
+    ],
+]);
+
 return [
     '/'        => '/site/index',
     '/about'   => '/site/about',
     '/contact' => '/contact/index',
-//    '/shop'    => '/shop/index',
     $authGroup,
     $signupGroup,
+    $adminGroup,
+    $apiGroup,
+    $shopGroup,
 ];

@@ -1,6 +1,6 @@
 <?php
 
-namespace app\controllers\shop;
+namespace app\modules\shop\controllers;
 
 use app\components\controllers\WebController;
 use app\models\Product\Product;

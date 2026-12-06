@@ -1,9 +1,9 @@
 <?php
 
-namespace app\controllers\shop;
+namespace app\modules\shop\controllers;
 
+use app\components\controllers\WebController;
 use app\models\CartProduct\CartProductSearch;
-use app\modules\shop\components\controllers\ShopController;
 use app\services\services\CartProductService;
 use app\services\services\CartService;
 use app\services\services\ProductService;
@@ -13,7 +13,7 @@ use yii\filters\AccessControl;
 use yii\helpers\ArrayHelper;
 use yii\web\Response;
 
-final class CartController extends ShopController
+final class CartController extends WebController
 {
 
     public function __construct(

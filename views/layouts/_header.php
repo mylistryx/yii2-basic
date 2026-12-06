@@ -27,7 +27,7 @@ $leftItems = [
     ],
     [
         'label' => 'Shop',
-        'url' => ['/shops/site/index'],
+        'url' => ['/shop/site/index'],
     ],
 ];
 
