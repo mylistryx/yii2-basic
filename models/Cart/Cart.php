@@ -3,6 +3,7 @@
 namespace app\models\Cart;
 
 use app\components\db\ActiveRecord;
+use app\components\enums\TablesEnumInterface;
 use app\models\Identity\Identity;
 use app\models\Promocode\Promocode;
 use app\enums\Tables;
@@ -26,13 +27,9 @@ use yii\helpers\ArrayHelper;
  */
 class Cart extends ActiveRecord
 {
+    public static ?TablesEnumInterface $table = Tables::Cart;
     public string|false $createdAtAttribute = 'created_at';
     public string|false $updatedAtAttribute = 'updated_at';
-
-    public static function tableName(): string
-    {
-        return Tables::Cart->value;
-    }
 
     public function rules(): array
     {

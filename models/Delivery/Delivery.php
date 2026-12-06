@@ -8,7 +8,7 @@ use yii\helpers\ArrayHelper;
 
 class Delivery extends ActiveRecord
 {
-    public static TablesEnumInterface $table = Tables::Present;
+    public static ?TablesEnumInterface $table = Tables::Present;
 
     public function behaviors(): array
     {

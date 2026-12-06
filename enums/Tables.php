@@ -68,4 +68,5 @@ enum Tables: string implements TablesEnumInterface
      * Подарок
      */
     case Present = 'present';
+    case Invoice = 'invoice';
 }

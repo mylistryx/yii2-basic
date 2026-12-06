@@ -3,6 +3,7 @@
 namespace app\models\Product;
 
 use app\components\db\ActiveRecord;
+use app\components\enums\TablesEnumInterface;
 use app\enums\Tables;
 use app\models\ProductCategory;
 use app\models\ProductCategoryProduct\ProductCategoryProduct;
@@ -24,13 +25,9 @@ use yii\helpers\ArrayHelper;
  */
 class Product extends ActiveRecord
 {
+    public static ?TablesEnumInterface $table = Tables::Product;
     public string|false $createdAtAttribute = 'created_at';
     public string|false $updatedAtAttribute = 'updated_at';
-
-    public static function tableName(): string
-    {
-        return Tables::Product->value;
-    }
 
     public function rules(): array
     {

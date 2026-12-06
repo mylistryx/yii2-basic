@@ -31,7 +31,7 @@ use yii\helpers\ArrayHelper;
  */
 class Order extends ActiveRecord
 {
-    public static TablesEnumInterface $table = Tables::Order;
+    public static ?TablesEnumInterface $table = Tables::Order;
     public string|false $createdAtAttribute = 'created_at';
     public string|false $updatedAtAttribute = 'updated_at';
 

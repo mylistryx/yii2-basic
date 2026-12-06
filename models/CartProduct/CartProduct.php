@@ -3,9 +3,10 @@
 namespace app\models\CartProduct;
 
 use app\components\db\ActiveRecord;
+use app\components\enums\TablesEnumInterface;
+use app\enums\Tables;
 use app\models\Cart\Cart;
 use app\models\Product\Product;
-use app\modules\shop\enums\PaymentTables;
 use yii\helpers\ArrayHelper;
 
 /**
@@ -15,18 +16,14 @@ use yii\helpers\ArrayHelper;
  * @property string $created_at
  * @property string $updated_at
  *
- * @property \app\models\Cart\Cart $Cart
- * @property \app\models\Product\Product $Product
+ * @property Cart $cart
+ * @property Product $product
  */
 class CartProduct extends ActiveRecord
 {
+    public static ?TablesEnumInterface $table = Tables::CartProduct;
     public string|false $createdAtAttribute = 'created_at';
     public string|false $updatedAtAttribute = 'updated_at';
-
-    public static function tableName(): string
-    {
-        return PaymentTables::CartProduct->value;
-    }
 
     public function rules(): array
     {

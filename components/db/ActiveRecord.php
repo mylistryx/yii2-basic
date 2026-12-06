@@ -23,10 +23,14 @@ abstract class ActiveRecord extends BaseActiveRecord
     public string|false $updatedByAttribute = false;
     public string|false $isActiveAttribute = false;
 
-    public static TablesEnumInterface $table;
+    public static ?TablesEnumInterface $table = null;
 
     public static function tableName(): string
     {
+        if (is_null(static::$table)) {
+            return parent::tableName();
+        }
+
         return static::$table->value;
     }
 

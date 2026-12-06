@@ -3,10 +3,9 @@
 namespace app\models\Invoice;
 
 use app\components\db\ActiveRecord;
+use app\components\enums\TablesEnumInterface;
+use app\enums\Tables;
 use app\models\Cart\CartQuery;
-use app\models\Identity\Identity;
-use app\models\Promocode\Promocode;
-use app\modules\shop\enums\PaymentTables;
 use yii\helpers\ArrayHelper;
 
 /**
@@ -16,13 +15,9 @@ use yii\helpers\ArrayHelper;
  */
 class Invoice extends ActiveRecord
 {
+    public static ?TablesEnumInterface $table = Tables::Invoice;
     public string|false $createdAtAttribute = 'created_at';
     public string|false $updatedAtAttribute = 'updated_at';
-
-    public static function tableName(): string
-    {
-        return PaymentTables::Cart->value;
-    }
 
     public function rules(): array
     {

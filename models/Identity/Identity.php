@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace app\models\Identity;
 
 use app\components\db\ActiveRecord;
+use app\components\enums\TablesEnumInterface;
+use app\enums\Tables;
 use app\models\Cart\Cart;
 use app\traits\IdentityTrait;
 use yii\base\Exception;
@@ -33,6 +35,7 @@ class Identity extends ActiveRecord implements IdentityInterface
 {
     use IdentityTrait;
 
+    public static ?TablesEnumInterface $table = Tables::Identity;
     public string|false $createdAtAttribute = 'created_at';
     public string|false $updatedAtAttribute = 'updated_at';
 

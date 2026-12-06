@@ -6,7 +6,7 @@ use app\components\controllers\WebController;
 use app\models\Product\Product;
 use yii\web\Response;
 
-final class ShopController extends WebController
+final class SiteController extends WebController
 {
     public function actionIndex(): Response
     {

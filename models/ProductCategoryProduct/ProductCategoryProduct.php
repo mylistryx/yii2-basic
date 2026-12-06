@@ -24,10 +24,10 @@ use yii\helpers\ArrayHelper;
  */
 class ProductCategoryProduct extends ActiveRecord
 {
+    public static ?TablesEnumInterface $table = Tables::ProductCategoryProduct;
     public string|false $createdAtAttribute = 'created_at';
-    public string|false $updatedAtAttribute = 'updated_at';
 
-    public static TablesEnumInterface $table = Tables::ProductCategoryProduct;
+    public string|false $updatedAtAttribute = 'updated_at';
 
     public function behaviors(): array
     {

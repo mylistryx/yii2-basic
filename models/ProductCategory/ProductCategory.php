@@ -21,7 +21,7 @@ use yii\helpers\ArrayHelper;
  */
 class ProductCategory extends ActiveRecord
 {
-    public static TablesEnumInterface $table = Tables::ProductCategory;
+    public static ?TablesEnumInterface $table = Tables::ProductCategory;
     public string|false $createdAtAttribute = 'created_at';
     public string|false $updatedAtAttribute = 'updated_at';
     public string|false $isActiveAttribute = 'is_active';

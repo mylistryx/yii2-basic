@@ -19,7 +19,7 @@ use yii\helpers\ArrayHelper;
  */
 class Promocode extends ActiveRecord
 {
-    public static TablesEnumInterface $table = Tables::Promocode;
+    public static ?TablesEnumInterface $table = Tables::Promocode;
     public string|false $createdAtAttribute = 'created_at';
     public string|false $updatedAtAttribute = 'updated_at';
 
