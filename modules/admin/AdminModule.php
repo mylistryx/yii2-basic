@@ -7,8 +7,8 @@ use yii\base\Module;
 
 class AdminModule extends Module implements BootstrapInterface
 {
-    public function bootstrap($app)
+    public function bootstrap($app): void
     {
-
+        $urlManager = $app->getUrlManager();
     }
 }
