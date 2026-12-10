@@ -3,7 +3,7 @@
 use app\components\migrations\Migration;
 use app\enums\Tables;
 
-class m261204122933_create_table_present extends Migration
+class m261204_122933_create_table_present extends Migration
 {
     public function safeUp(): void
     {

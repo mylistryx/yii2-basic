@@ -9,7 +9,6 @@ final class SiteController extends ApiController
 {
     public function actionIndex(): array
     {
-        die('1');
         return [
             'success' => true,
             'code'    => 200,

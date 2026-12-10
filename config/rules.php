@@ -28,7 +28,6 @@ $adminGroup = new GroupUrlRule([
 
 $apiGroup = new GroupUrlRule([
     'prefix'      => 'api',
-//    'routePrefix' => 'api',
     'rules'       => [
         '' => 'site/index',
         '<controller>/<action>' => '<controller>/<action>',
@@ -37,7 +36,6 @@ $apiGroup = new GroupUrlRule([
 
 $shopGroup = new GroupUrlRule([
     'prefix'      => 'shop',
-//    'routePrefix' => 'api',
     'rules'       => [
         '' => 'site/index',
         '<controller>/<action>' => '<controller>/<action>',

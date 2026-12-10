@@ -13,12 +13,17 @@ return [
         '@bower' => '@vendor/bower-asset',
         '@npm'   => '@vendor/npm-asset',
     ],
-    'bootstrap'  => ['log', 'admin', 'api', 'shop'],
+    'bootstrap'  => [
+        'log',
+        'admin',
+                'apiv1',
+        //        'shop',
+    ],
     'modules'    => [
         'admin' => [
             'class' => AdminModule::class,
         ],
-        'api'   => [
+        'apiv1'   => [
             'class' => ApiModule::class,
         ],
         'shop'  => [
